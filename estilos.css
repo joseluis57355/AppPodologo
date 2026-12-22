@@ -1,0 +1,195 @@
+/* Agenda web: mismo aspecto que la app Android (Material 3), pensado para el iPhone. */
+:root {
+  --primario: #4c5c92; --sobre-primario: #fff; --primario-claro: #dce1ff; --elegido: #b3c5ff;
+  --fondo: #fbf8ff; --superficie: #f3f0f8; --tarjeta: #e4e3ee; --texto: #1b1b21; --gris: #74777f;
+  --linea: #c5c6d0; --verde: #2e7d32; --verde-claro: #dbe8da; --rojo: #ba1a1a; --rojo-claro: #f4dede;
+  --naranja: #e67000; --naranja-claro: #fbe8d6; --sombra: 0 2px 8px rgba(0,0,0,.15);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primario: #b6c4ff; --sobre-primario: #1c2c60; --primario-claro: #34437a; --elegido: #3c4b82;
+    --fondo: #121318; --superficie: #1b1c22; --tarjeta: #2a2a31; --texto: #e3e1e9; --gris: #8f909a;
+    --linea: #44464f; --verde: #7ccb7f; --verde-claro: #1f3320; --rojo: #ffb4ab; --rojo-claro: #3d1d1d;
+    --naranja: #ffb870; --naranja-claro: #3b2a17;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); }
+body {
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 90px) env(safe-area-inset-left);
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:disabled, .inactivo { opacity: .45; pointer-events: none; }
+input, textarea { font: inherit; color: inherit; }
+h1, h2, p { margin: 0; }
+.pantalla { max-width: 720px; margin: 0 auto; }
+.icono { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.icono.pequeno { width: 22px; height: 22px; }
+.oculto { display: none; }
+.gris { color: var(--gris); } .verde { color: var(--verde); } .rojo { color: var(--rojo); } .naranja { color: var(--naranja); }
+.primario { color: var(--primario); }
+
+/* Cabecera */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; min-height: 60px;
+  padding: 4px 8px; background: var(--fondo); }
+.cabecera .titulo { flex: 1; font-size: 22px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; }
+.cabecera .acciones { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.boton-icono { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--texto); }
+.boton-icono:active { background: var(--tarjeta); }
+.titulo-fecha { display: flex; flex-direction: column; padding: 4px 8px; min-width: 0; }
+.fecha-grande { display: flex; align-items: center; font-size: clamp(19px, 5.6vw, 24px); white-space: nowrap; }
+.cabecera .boton-icono { width: 42px; }
+.etiqueta-hoy { font-size: 13px; font-weight: 600; }
+
+/* Tira de la semana */
+.tira { display: flex; align-items: center; padding: 4px 4px 8px; border-bottom: 1px solid var(--linea); }
+.tira .boton-icono { width: 34px; flex: none; }
+.dia-tira { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 14px; min-width: 0; }
+.dia-tira.elegido { background: var(--elegido); }
+.dia-tira .letra { font-size: 13px; color: var(--gris); }
+.dia-tira .numero { font-size: 19px; }
+.dia-tira.hoy .numero { font-weight: 800; color: var(--primario); }
+.dia-tira .resumen { font-size: 12px; font-weight: 600; min-height: 17px; }
+
+/* Recordatorio de copia */
+.recordatorio { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.recordatorio.naranja { background: var(--naranja-claro); color: var(--naranja); }
+.recordatorio.rojo { background: var(--rojo-claro); color: var(--rojo); }
+.recordatorio .texto { flex: 1; color: var(--texto); font-size: 15px; }
+.recordatorio .boton-texto { color: inherit; }
+
+/* Lista del día */
+.lista { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 0; }
+.tarjeta-cita { display: flex; flex-direction: column; width: 100%; padding: 12px 14px; border-radius: 14px;
+  background: var(--tarjeta); border-left: 6px solid var(--gris); }
+.tarjeta-cita .hora { font-size: 14px; font-weight: 500; color: var(--gris); }
+.tarjeta-cita .nombre { font-size: 18px; font-weight: 600; }
+.tarjeta-cita .detalle { font-size: 15px; color: var(--gris); }
+.tarjeta-cita .notas { font-size: 13px; color: var(--gris); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tarjeta-cita.apagada { opacity: .55; }
+.cancelada .nombre { text-decoration: line-through; }
+.fila-hueco { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 18px 12px 20px; color: var(--verde); }
+.fila-hueco:active { background: var(--verde-claro); border-radius: 12px; }
+.fila-descanso, .fila-cerrado { padding: 12px 20px; color: var(--gris); }
+.boton-flotante { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 18px);
+  width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: var(--elegido); box-shadow: var(--sombra); z-index: 6; }
+.boton-flotante .icono { width: 30px; height: 30px; }
+
+/* Semana */
+.tarjeta-dia { background: var(--tarjeta); border-radius: 16px; overflow: hidden; }
+.cabeza-dia { display: grid; grid-template-columns: 1fr auto; width: 100%; padding: 10px 14px 4px; }
+.cabeza-dia .nombre-dia { font-size: 18px; font-weight: 600; }
+.cabeza-dia .nombre-dia.hoy { color: var(--primario); }
+.cabeza-dia .resumen { font-weight: 600; font-size: 15px; }
+.cabeza-dia .tramos { font-size: 13px; color: var(--gris); grid-column: 1 / -1; }
+.fila-semana { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; }
+.fila-semana .hora { width: 46px; font-weight: 500; flex: none; }
+.fila-semana .punto { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.fila-semana .nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila-semana .tipo { font-size: 13px; color: var(--gris); }
+.fila-semana.libre { color: var(--verde); }
+.fila-semana.cancelada { opacity: .5; }
+.sin-citas { padding: 0 14px 12px; color: var(--gris); }
+.dia-cerrado { width: 100%; padding: 8px 6px; color: var(--gris); }
+
+/* Mes */
+.mes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px; }
+.letra-mes { text-align: center; font-size: 13px; color: var(--gris); padding: 4px 0; }
+.dia-mes { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; border-radius: 12px; border: 2px solid transparent; }
+.dia-mes .numero { font-size: 18px; }
+.dia-mes .resumen { font-size: 11px; color: var(--gris); font-weight: 600; min-height: 15px; }
+.dia-mes.otro-mes { opacity: .35; }
+.dia-mes.libre { background: var(--verde-claro); } .dia-mes.libre .resumen { color: var(--verde); }
+.dia-mes.lleno .resumen, .dia-mes.conflicto .resumen { color: var(--rojo); }
+.dia-mes.hoy { border-color: var(--primario); } .dia-mes.hoy .numero { font-weight: 700; color: var(--primario); }
+.dia-mes.hoy.lleno { background: var(--rojo-claro); }
+.resumen-mes { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.linea-resumen { display: flex; justify-content: space-between; font-size: 18px; }
+.linea-resumen .valor { font-weight: 700; }
+
+/* Formularios */
+.formulario { display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 24px; }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo .etiqueta { font-size: 13px; color: var(--primario); padding-left: 4px; }
+.campo input, .campo textarea, .buscador input, .fila-tramo input {
+  width: 100%; padding: 14px; border: 1px solid var(--gris); border-radius: 6px; background: transparent; font-size: 17px; }
+.campo input:focus, .campo textarea:focus { outline: 2px solid var(--primario); border-color: transparent; }
+.campo.con-error input { border-color: var(--rojo); }
+.error { color: var(--rojo); font-size: 14px; }
+.ayuda { font-size: 13px; color: var(--gris); padding-left: 4px; min-height: 0; }
+.ayuda:empty { display: none; }
+.sugerencias { display: flex; flex-direction: column; border: 1px solid var(--linea); border-radius: 10px; padding: 6px 0; }
+.sugerencias .ayuda { padding: 2px 12px; }
+.sugerencia { display: flex; flex-direction: column; padding: 8px 12px; }
+.sugerencia .detalle { font-size: 13px; color: var(--gris); }
+.fila-fecha { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+.campo-fecha { position: relative; display: grid; place-items: center; min-height: 52px; border: 1px solid var(--gris); border-radius: 26px; color: var(--primario); font-weight: 600; overflow: hidden; }
+/* El selector nativo de fecha/hora del iPhone se abre al tocar: va encima, transparente. */
+.campo-fecha input { position: absolute; inset: 0; opacity: 0.011; width: 100%; height: 100%; border: 0; }
+.seccion { font-size: 16px; font-weight: 600; color: var(--texto); margin-top: 6px; }
+.formulario > .seccion:first-child { margin-top: 0; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion { padding: 8px 16px; border: 1px solid var(--gris); border-radius: 8px; font-size: 15px; }
+.opcion.elegida { background: var(--primario-claro); border-color: transparent; }
+.boton { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
+  border-radius: 26px; background: var(--primario); color: var(--sobre-primario); font-weight: 600; }
+.boton-borde { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
+  border-radius: 26px; border: 1px solid var(--gris); color: var(--primario); font-weight: 600; cursor: pointer; }
+.boton-texto { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; color: var(--primario); font-weight: 600; border-radius: 20px; }
+.boton-texto.rojo { color: var(--rojo); }
+.ancho { width: 100%; }
+.nota { font-size: 14px; color: var(--gris); white-space: pre-line; }
+.texto { font-size: 16px; }
+.pie { font-size: 13px; color: var(--gris); text-align: center; margin-top: 16px; }
+.vacio { padding: 32px 16px; text-align: center; color: var(--gris); white-space: pre-line; }
+.explicacion { padding: 4px 16px 8px; color: var(--gris); }
+
+/* Pacientes */
+.buscador { display: flex; align-items: center; gap: 8px; margin: 4px 16px 8px; padding: 0 4px 0 14px; border-radius: 28px; background: var(--tarjeta); }
+.buscador input { border: 0; padding: 14px 0; background: transparent; }
+.buscador input:focus { outline: none; }
+/* Safari añade su propia «x» a los buscadores: ya hay un botón para borrar. */
+.buscador input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.lista-pacientes { display: flex; flex-direction: column; }
+.fila-paciente { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 16px; border-bottom: 1px solid var(--linea); }
+.fila-paciente .izquierda, .fila-paciente .derecha { display: flex; flex-direction: column; min-width: 0; }
+.fila-paciente .derecha { align-items: flex-end; text-align: right; flex: none; }
+.fila-paciente .nombre { font-size: 17px; font-weight: 500; }
+.detalle { font-size: 14px; color: var(--gris); }
+.detalle.primario { color: var(--primario); }
+.resumen-citas { color: var(--gris); }
+.fila-cita-paciente { display: flex; flex-direction: column; width: 100%; padding: 8px 12px; border-left: 4px solid var(--gris); }
+.opcion-radio { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.opcion-radio input { width: 22px; height: 22px; accent-color: var(--primario); }
+.opcion-radio > span { display: flex; flex-direction: column; }
+
+/* Ajustes */
+.estado-copia { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; }
+.estado-copia.verde { background: var(--verde-claro); } .estado-copia.verde .icono { fill: var(--verde); }
+.estado-copia.naranja { background: var(--naranja-claro); } .estado-copia.naranja .icono { fill: var(--naranja); }
+.estado-copia.rojo { background: var(--rojo-claro); } .estado-copia.rojo .icono { fill: var(--rojo); }
+.estado-copia .fuerte { font-weight: 600; font-size: 17px; }
+.fila-previa { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; color: var(--primario); }
+.fila-horario { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--linea); }
+.fila-horario .nombre { font-weight: 500; }
+.fila-cierre { display: flex; flex-direction: column; width: 100%; padding: 10px 4px; border-bottom: 1px solid var(--linea); }
+.fila-cierre .nombre { font-weight: 500; }
+.fila-tramo { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.fila-tramo input { padding: 10px; }
+.interruptor { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+.interruptor input { width: 24px; height: 24px; accent-color: var(--primario); }
+
+/* Diálogos y avisos */
+.velo { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.4); display: grid; place-items: center; padding: 20px; }
+.dialogo { width: min(420px, 100%); max-height: 88vh; overflow: auto; background: var(--superficie); border-radius: 28px; padding: 24px;
+  display: flex; flex-direction: column; gap: 12px; box-shadow: var(--sombra); }
+.dialogo h2 { font-size: 22px; font-weight: 400; text-align: center; }
+.dialogo-icono { display: grid; place-items: center; color: var(--primario); }
+.dialogo-texto { white-space: pre-line; color: var(--gris); }
+.dialogo-botones { display: flex; justify-content: flex-end; gap: 4px; margin-top: 4px; }
+.aviso-breve { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 90px); z-index: 30; max-width: 600px; margin: 0 auto;
+  padding: 14px 18px; border-radius: 8px; background: #303036; color: #f2f0f7; box-shadow: var(--sombra); }
+.arranque { padding: 40vh 24px 0; text-align: center; }
