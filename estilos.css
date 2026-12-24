@@ -18,14 +18,18 @@
 html, body { margin: 0; background: var(--fondo); color: var(--texto); }
 body {
   font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", sans-serif;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 90px) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-text-size-adjust: 100%;
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 button:disabled, .inactivo { opacity: .45; pointer-events: none; }
 input, textarea { font: inherit; color: inherit; }
 h1, h2, p { margin: 0; }
-.pantalla { max-width: 720px; margin: 0 auto; }
+.pantalla { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column;
+  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+/* Zona donde se desliza el dedo para cambiar de día, semana o mes: llega siempre hasta el final de
+   la pantalla (también por debajo de la última cita) y deja sitio al botón +. */
+.deslizable { flex: 1; padding-bottom: 96px; touch-action: pan-y; }
 .icono { width: 24px; height: 24px; fill: currentColor; flex: none; }
 .icono.pequeno { width: 22px; height: 22px; }
 .oculto { display: none; }
@@ -33,15 +37,16 @@ h1, h2, p { margin: 0; }
 .primario { color: var(--primario); }
 
 /* Cabecera */
-.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; min-height: 60px;
-  padding: 4px 8px; background: var(--fondo); }
-.cabecera .titulo { flex: 1; font-size: 22px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; }
-.cabecera .acciones { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 0; min-height: 60px;
+  padding: 4px 4px; background: var(--fondo); }
+.cabecera .titulo { flex: 1; min-width: 0; font-size: clamp(17px, 4.9vw, 22px); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; }
+.cabecera .acciones { display: flex; align-items: center; gap: 0; margin-left: auto; flex: none; }
 .boton-icono { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--texto); }
 .boton-icono:active { background: var(--tarjeta); }
-.titulo-fecha { display: flex; flex-direction: column; padding: 4px 8px; min-width: 0; }
-.fecha-grande { display: flex; align-items: center; font-size: clamp(19px, 5.6vw, 24px); white-space: nowrap; }
-.cabecera .boton-icono { width: 42px; }
+.titulo-fecha { display: flex; flex-direction: column; padding: 4px 4px 4px 8px; min-width: 0; flex: 1; }
+.fecha-grande { display: flex; align-items: center; font-size: clamp(17px, 5.1vw, 24px); white-space: nowrap; min-width: 0; }
+.cabecera .boton-icono { width: 40px; }
+.fecha-grande .icono { flex: none; }
 .etiqueta-hoy { font-size: 13px; font-weight: 600; }
 
 /* Tira de la semana */
@@ -100,7 +105,7 @@ h1, h2, p { margin: 0; }
 .letra-mes { text-align: center; font-size: 13px; color: var(--gris); padding: 4px 0; }
 .dia-mes { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; border-radius: 12px; border: 2px solid transparent; }
 .dia-mes .numero { font-size: 18px; }
-.dia-mes .resumen { font-size: 11px; color: var(--gris); font-weight: 600; min-height: 15px; }
+.dia-mes .resumen { font-size: clamp(9px, 2.7vw, 11px); color: var(--gris); font-weight: 600; min-height: 15px; white-space: nowrap; }
 .dia-mes.otro-mes { opacity: .35; }
 .dia-mes.libre { background: var(--verde-claro); } .dia-mes.libre .resumen { color: var(--verde); }
 .dia-mes.lleno .resumen, .dia-mes.conflicto .resumen { color: var(--rojo); }
